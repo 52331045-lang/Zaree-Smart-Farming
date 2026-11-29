@@ -442,18 +442,45 @@ class _FarmPageState extends State<FarmPage> {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      Expanded(child: buildCropCard('Tomato', 'بندورة', '🍅')),
-                      const SizedBox(width: 6),
-                      Expanded(child: buildCropCard('Potato', 'بطاطا', '🥔')),
-                      const SizedBox(width: 6),
-                      Expanded(child: buildCropCard('Cucumber', 'خيار', '🥒')),
-                      const SizedBox(width: 6),
-                      Expanded(child: buildCropCard('Lettuce', 'خس', '🥬')),
-                      const SizedBox(width: 6),
-                      Expanded(child: buildCropCard('Pepper', 'فلفل', '🌶️')),
-                    ],
+
+                  // Responsive Crop Cards
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final isWide = constraints.maxWidth >= 600;
+                      const spacing = 8.0;
+                      final columns = isWide ? 5 : 3;
+
+                      final cardWidth =
+                          (constraints.maxWidth - (spacing * (columns - 1))) /
+                          columns;
+
+                      return Wrap(
+                        spacing: spacing,
+                        runSpacing: spacing,
+                        children: [
+                          SizedBox(
+                            width: cardWidth,
+                            child: buildCropCard('Tomato', 'بندورة', '🍅'),
+                          ),
+                          SizedBox(
+                            width: cardWidth,
+                            child: buildCropCard('Potato', 'بطاطا', '🥔'),
+                          ),
+                          SizedBox(
+                            width: cardWidth,
+                            child: buildCropCard('Cucumber', 'خيار', '🥒'),
+                          ),
+                          SizedBox(
+                            width: cardWidth,
+                            child: buildCropCard('Lettuce', 'خس', '🥬'),
+                          ),
+                          SizedBox(
+                            width: cardWidth,
+                            child: buildCropCard('Pepper', 'فلفل', '🌶️'),
+                          ),
+                        ],
+                      );
+                    },
                   ),
                   const SizedBox(height: 20),
 
