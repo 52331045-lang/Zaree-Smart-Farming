@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-
 import '../models/farm_data.dart';
-
+import './irrigation_results_page.dart';
 class FarmPage extends StatefulWidget {
   const FarmPage({super.key});
 
@@ -208,6 +207,12 @@ class _FarmPageState extends State<FarmPage> {
       soilType: selectedSoil!,
       irrigationMethod: selectedIrrigation!,
     );
+    Navigator.push(
+  context,
+  MaterialPageRoute(
+    builder: (context) => const IrrigationResultsPage(),
+  ),
+);
 
     // Crop Translations
     final cropNames = {
@@ -494,7 +499,7 @@ class _FarmPageState extends State<FarmPage> {
                   ),
                   const SizedBox(height: 8),
                   DropdownButtonFormField<String>(
-                  initialValue: selectedSoil,
+                    initialValue: selectedSoil,
                     decoration: InputDecoration(
                       filled: true,
                       fillColor: Colors.white,
@@ -545,46 +550,45 @@ class _FarmPageState extends State<FarmPage> {
                     ),
                     child: Column(
                       children: [
-                      
-                      RadioGroup<String>(
-                        groupValue: selectedIrrigation,
-                        onChanged: (value) {
-                          setState(() {
-                            selectedIrrigation = value!;
-                          });
-                        },
-                        child: Column(
-                          children: [
-                            RadioListTile<String>(
-                              value: 'Drip Irrigation',
-                              activeColor: const Color(0xFF2E7137),
-                              title: Text(
-                                tr('Drip Irrigation', 'الري بالتنقيط'),
-                              ),
-                              subtitle: Text(
-                                tr(
-                                  'Water delivered directly to plant roots',
-                                  'يصل الماء مباشرة إلى جذور النباتات',
+                        RadioGroup<String>(
+                          groupValue: selectedIrrigation,
+                          onChanged: (value) {
+                            setState(() {
+                              selectedIrrigation = value!;
+                            });
+                          },
+                          child: Column(
+                            children: [
+                              RadioListTile<String>(
+                                value: 'Drip Irrigation',
+                                activeColor: const Color(0xFF2E7137),
+                                title: Text(
+                                  tr('Drip Irrigation', 'الري بالتنقيط'),
+                                ),
+                                subtitle: Text(
+                                  tr(
+                                    'Water delivered directly to plant roots',
+                                    'يصل الماء مباشرة إلى جذور النباتات',
+                                  ),
                                 ),
                               ),
-                            ),
-                            const Divider(),
-                            RadioListTile<String>(
-                              value: 'Sprinkler Irrigation',
-                              activeColor: const Color(0xFF2E7137),
-                              title: Text(
-                                tr('Sprinkler Irrigation', 'الري بالرش'),
-                              ),
-                              subtitle: Text(
-                                tr(
-                                  'Water sprayed over the crops',
-                                  'يتم رش الماء فوق المحاصيل',
+                              const Divider(),
+                              RadioListTile<String>(
+                                value: 'Sprinkler Irrigation',
+                                activeColor: const Color(0xFF2E7137),
+                                title: Text(
+                                  tr('Sprinkler Irrigation', 'الري بالرش'),
+                                ),
+                                subtitle: Text(
+                                  tr(
+                                    'Water sprayed over the crops',
+                                    'يتم رش الماء فوق المحاصيل',
+                                  ),
                                 ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
                       ],
                     ),
                   ),
@@ -619,7 +623,6 @@ class _FarmPageState extends State<FarmPage> {
           ),
         ),
       ),
-        
     );
   }
 }
